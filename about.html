@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us — VoyageVista</title>
+  <style>
+    :root {
+      --bg: #506393;
+      --card: #1d293f;
+      --muted: #9fb0c8;
+      --accent1: linear-gradient(135deg, wheat 0%, #FFB86B 100%);
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-2: rgba(255, 255, 255, 0.02);
+      --radius: 16px;
+      --max-width: 1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #e9f2fb;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background:
+        radial-gradient(700px 300px at 10% 10%, rgba(255, 122, 89, 0.04), transparent 8%),
+        linear-gradient(180deg, #071026 0%, #04111f 100%);
+    }
+
+    .wrap {
+      max-width: var(--max-width);
+      margin: 36px auto;
+      padding: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(4, 8, 20, 0.6);
+      border: 1px solid var(--glass-2);
+      overflow: hidden;
+    }
+
+    .brand {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: var(--accent1);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #081028;
+      font-size: 20px;
+      box-shadow: 0 12px 30px rgba(255, 122, 89, 0.12);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -0.3px;
+      line-height: 1.05;
+    }
+
+    .hero p.lead {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 54ch;
+    }
+
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .visual-card {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 12px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+      border: 1px solid var(--glass);
+      backdrop-filter: blur(6px);
+      transform: translateY(0);
+      transition: transform .4s cubic-bezier(.2, .9, .3, 1);
+    }
+
+    .hero:hover .visual-card {
+      transform: translateY(-8px);
+    }
+
+    .pill-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid var(--glass-2);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .event {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .event .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #ffd1c0, #ff8b6a);
+      margin-top: 6px;
+      box-shadow: 0 6px 18px rgba(255, 122, 89, 0.08);
+    }
+
+    .event h4 {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .event p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .mv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .mv .big {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .stat-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      flex: 1;
+      min-width: 120px;
+      background: rgba(255, 255, 255, 0.01);
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid var(--glass);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .person {
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+      border: 1px solid var(--glass);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 14px;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #1b2430, #122032);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 28px;
+    }
+
+    .avatar-img {
+      width: 84px;
+      height: 84px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .person h5 {
+      margin: 8px 0 2px;
+      font-size: 15px;
+    }
+
+    .person p.role {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .testimonials {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .test {
+      flex: 1;
+      min-width: 240px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--glass);
+    }
+
+    .quote {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+
+    .cta {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(255, 122, 89, 0.08), rgba(130, 150, 255, 0.03));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+
+    .cta .left {
+      max-width: 70%;
+    }
+
+    .cta h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .cta p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--accent1);
+      color: #081028;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(255, 122, 89, 0.12);
+      transition: transform .14s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    footer {
+      margin-top: 26px;
+      padding: 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0.005));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--glass-2);
+    }
+
+    footer .links {
+      display: flex;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(8px);
+      animation: appear .7s forwards;
+    }
+
+    .fade-in.delay {
+      animation-delay: .12s;
+    }
+
+    .fade-in.delay-2 {
+      animation-delay: .24s;
+    }
+
+    .fade-in.delay-3 {
+      animation-delay: .36s;
+    }
+
+    @keyframes appear {
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap" role="main" aria-labelledby="about-heading">
+
+    <section class="hero fade-in" aria-label="About VoyageVista">
+      <div>
+        <div class="brand">
+          <div class="logo" aria-hidden>
+            <img src="logo2.png" alt="VoyageVista" style="width:64px;height:64px;">
+          </div>
+          <div>
+            <div style="font-size:13px;color:var(--muted)">VoyageVista</div>
+            <div style="font-size:12px;color:var(--muted)">Since 2015 • Globally trusted tours</div>
+          </div>
+        </div>
+
+        <h1 id="about-heading">We design journeys that linger — unforgettable travel, responsibly delivered.</h1>
+        <p class="lead">From small-group cultural tours to tailor-made luxury escapes, we combine local knowledge with
+          thoughtful service so you can travel better. Our team handles logistics, local guides, and the little details
+          — so your experience feels effortless.</p>
+
+        <div class="pill-list">
+          <div class="pill">Sustainable travel</div>
+          <div class="pill">Local partnerships</div>
+          <div class="pill">Custom itineraries</div>
+          <div class="pill">24/7 support</div>
+        </div>
+      </div>
+
+      <aside class="hero-visual">
+        <div class="visual-card fade-in delay">
+          <strong>Our promise</strong>
+          <p style="margin:8px 0 0;color:var(--muted);font-size:14px;">Curated experiences, local-first suppliers,
+            transparent pricing, and community uplift wherever we operate.</p>
+        </div>
+
+        <div class="visual-card fade-in delay-2" style="display:flex;gap:12px;align-items:center;">
+          <div style="flex:1">
+            <small style="color:var(--muted);font-size:13px">Top destinations</small>
+            <div style="font-weight:700;margin-top:6px">Goa • Bali • Santorini • Kyoto</div>
+          </div>
+          <div style="text-align:right;color:var(--muted)"><small style="font-size:12px">Avg rating</small>
+            <div style="font-weight:700">4.8 ★</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section grid-2 fade-in delay-2" aria-label="Our story">
+      <div class="card">
+        <h3 style="margin:0 0 6px">Our story</h3>
+        <p style="color:var(--muted);margin:0 0 12px;">Started by two backpackers who fell in love with local cultures,
+          EliteEscape Voyages launched with the goal of creating meaningful travel that respects communities and leaves
+          a positive footprint.</p>
+
+        <div class="timeline" aria-hidden="false">
+          <div class="event">
+            <div class="dot" aria-hidden></div>
+            <div>
+              <h4>2015 — Founded</h4>
+              <p>First small-group trips across coastal India with local homestays.</p>
+            </div>
+          </div>
+
+          <div class="event">
+            <div class="dot" aria-hidden></div>
+            <div>
+              <h4>2018 — International expansion</h4>
+              <p>Added Southeast Asia and boutique partnerships in Bali & Laos.</p>
+            </div>
+          </div>
+
+          <div class="event">
+            <div class="dot" aria-hidden></div>
+            <div>
+              <h4>2022 — Sustainable pledge</h4>
+              <p>Launched a community fund for local conservation and cultural preservation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 6px">Mission & Vision</h3>
+        <div class="mv" aria-hidden="false">
+          <div class="card" style="padding:14px">
+            <div class="big">Mission</div>
+            <p style="color:var(--muted);margin:0">To craft journeys that connect travelers with authentic local
+              experiences while supporting local economies and preserving environments.</p>
+          </div>
+
+          <div class="card" style="padding:14px">
+            <div class="big">Vision</div>
+            <p style="color:var(--muted);margin:0">A world where travel helps communities thrive — respected culture,
+              protected nature, and mutual benefit for hosts and guests.</p>
+          </div>
+        </div>
+
+        <div class="stat-row" aria-hidden="false">
+          <div class="stat">
+            <strong>+12k</strong>
+            <span>Happy travelers</span>
+          </div>
+          <div class="stat">
+            <strong>43</strong>
+            <span>Destinations</span>
+          </div>
+          <div class="stat">
+            <strong>95%</strong>
+            <span>Repeat bookings</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section fade-in delay-3" aria-label="Meet the team">
+      <h3 style="margin:0 0 8px">Meet the team</h3>
+      <p style="color:var(--muted);margin:0 0 12px">A compact team of travel designers, local guides, and operations
+        specialists who love to explore and make travel seamless.</p>
+
+      <div class="team-grid">
+        <div class="person">
+          <div class="avatar">
+            <img src="Screenshot 2025-11-30 144304.png" class="avatar-img">
+          </div>
+          <h5>Harsh Gadhiya</h5>
+          <p class="role">Founder & Head of Experiences</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade-in delay-3" aria-label="What travelers say">
+      <h3 style="margin:0 0 8px">What travelers say</h3>
+      <div class="testimonials">
+        <div class="test">
+          <strong>“A perfectly planned cultural trip — every detail taken care of.”</strong>
+          <p class="quote">— Priya G., New Delhi</p>
+        </div>
+        <div class="test">
+          <strong>“Local guides who felt like family. Best holiday in years.”</strong>
+          <p class="quote">— Mark H., London</p>
+        </div>
+        <div class="test">
+          <strong>“Comfortable stays, authentic meals, and meaningful activities.”</strong>
+          <p class="quote">— Saira K., Mumbai</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta fade-in delay-2" aria-label="Start your journey">
+      <div class="left">
+        <h3>Ready to plan your next escape?</h3>
+        <p style="margin:6px 0 0;color:var(--muted)">Contact our travel designers for a free consultation — we’ll tailor
+          an itinerary that fits your interests and budget.</p>
+      </div>
+      <div>
+        <button class="btn" type="button">Talk to a Designer</button>
+      </div>
+    </section>
+
+    <footer class="fade-in delay-3" aria-label="Site footer">
+      <div style="display:flex;gap:12px;align-items:center;">
+        <div class="logo" style="width:44px;height:44px;border-radius:10px;font-size:16px">
+          <img src="logo2.png" alt="VoyageVista" style="width:44px; height:44px;">
+        </div>
+        <div style="font-size:13px;color:var(--muted)">&copy; 2015–2025 VoyageVista International</div>
+      </div>
+      <div class="links" aria-hidden>
+        <div>Privacy</div>
+        <div>Terms</div>
+        <div>Contact</div>
+      </div>
+    </footer>
+  </main>
+</body>
+
+</html>

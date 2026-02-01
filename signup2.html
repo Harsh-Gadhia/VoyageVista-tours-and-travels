@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sign up — VoyageVista</title>
+<style>
+  /* Simple reset */
+  *{box-sizing:border-box
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  }
+  body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:linear-gradient(180deg,#f5cd76,#c28b31);
+    color:#0b2540;
+  }
+
+  /* Card */
+  .card{
+    width:100%;
+    max-width:860px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 8px 28px rgba(10,30,60,0.08);
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 420px;
+  }
+
+  /* Left hero */
+  .hero{
+    padding:28px;
+    background:
+    linear-gradient(0deg, rgba(11,37,64,0.02), rgba(11,37,64,0.02));
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:12px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px
+  }
+  /*.logo{
+    width:50px;
+    height:50px;
+    border-radius:10px;
+    /*display:grid;
+    place-items:center;
+    font-weight:700;color:#012;
+  }*/
+  #logo2{
+    height:100px;
+    width:100px;
+
+  }
+  h1{
+    margin:0;
+    font-size:20px
+  }
+  p.desc{
+    margin:0;
+    color:#4b6b88
+  }
+
+  /* Form side */
+  .form{
+    padding:26px;
+  }
+  form{
+    display:flex;
+    flex-direction:column;
+    gap:12px
+  }
+  label{
+    font-size:13px;
+    color:#225;
+    display:block;
+    margin-bottom:6px
+  }
+  input,select{
+    width:100%;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #d7e8f2;
+    font-size:14px;
+    background:transparent;
+  }
+  input:focus,select:focus{
+    outline:2px solid rgba(59,130,246,0.15);
+    border-color:#bcdff6
+  }
+  .row{
+    display:flex;
+    gap:10px}
+  .row .col{
+    flex:1
+  }
+  .note{
+    font-size:12px;
+    color:rgb(119, 85, 85);
+    font-style:italic;
+    margin-top:6px
+  }
+
+  .actions{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin-top:6px
+  }
+  .btn{
+    padding:10px 14px;
+    border-radius:8px;
+    border:0;
+    background:linear-gradient(90deg,#e76060,#bc1523);
+    color:#002;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .btn.alt{
+    background:transparent;
+    border:1px solid #d7e8f2;
+    color:rgb(116, 43, 43)
+  }
+
+
+  /* Responsive */
+  @media (max-width:880px){
+    .card{grid-template-columns:1fr;max-width:520px}
+    .hero{order:2}
+    .form{order:1}
+  }
+</style>
+</head>
+<body>
+  <div class="card" role="main" aria-label="Signup card">
+    <div class="hero" aria-hidden="false">
+      <div class="brand">
+        <div class="logo" aria-hidden>
+            <img src="logo2.png" alt="logo" id="logo2">
+        </div>
+        <div>
+          <div style="font-size:20px;color:#9e6e33">VoyageVista</div>
+          <div style="font-weight:700">Tours & Travel</div>
+        </div>
+      </div>
+
+      <h1>Create your account</h1>
+      <p class="desc">Save trips, get deals, and book with confidence. Sign up — it only takes a minute.</p>
+
+      <p class="note">Tip: use a real email for booking confirmations.</p>
+    </div>
+
+    <div class="form">
+      <form action="#" method="post" novalidate>
+        <div class="row">
+          <div class="col">
+            <label for="first">First name</label>
+            <input id="first" name="first" type="text" required placeholder="Ex: Harsh" autocomplete="given-name" />
+          </div>
+          <div class="col">
+            <label for="last">Last name</label>
+            <input id="last" name="last" type="text" required placeholder="Ex: Gadhiya" autocomplete="family-name" />
+          </div>
+        </div>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+
+        <label for="country">Country code</label>
+        <select id="country" name="country">
+          <option value="+91">+91 India</option>
+          <option value="+1">+1 USA/Canada</option>
+          <option value="+44">+44 United Kingdom</option>
+          <option value="+61">+61 Australia</option>
+          <option value="+49">+49 Germany</option>
+        </select>
+
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" placeholder="123 456 7890" inputmode="tel" />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required placeholder="At least 8 characters" minlength="8" autocomplete="new-password" />
+
+        <label for="pref">Travel preference</label>
+        <select id="pref" name="pref">
+          <option value="adventure">Adventure</option>
+          <option value="relax">Relaxation</option>
+          <option value="culture">Culture</option>
+          <option value="family">Family</option>
+        </select>
+
+        <div style="display:flex;align-items:center;gap:8px">
+          <input id="terms" name="terms" type="checkbox" required />
+          <label for="terms" style="margin:0;font-size:13px;color:#225">I agree to the terms & privacy</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Create account</button>
+          <button type="reset" class="btn alt">Reset</button>
+        </div>
+
+        <div style="font-size:13px;color:#4b6b88;margin-top:8px">
+          Already have an account? <a href="#" style="color:#225;text-decoration:underline">Sign in</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

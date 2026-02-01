@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Packages • VoyageVista</title>
+<style>
+  :root{
+    --bg-img: url('fuji.jpg');
+    --muted: #a7b0bf;
+    --accent1: linear-gradient(135deg,wheat 0%, #FFB86B 100%);
+    --card-bg: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  html,body{
+    height:100%; 
+    margin:0; 
+    color:#e7eef8; 
+    background: var(--bg-img) center/cover no-repeat fixed; 
+}
+
+  .overlay{
+    background: rgba(4,10,18,0.6);
+    min-height:100vh;
+    padding:36px 6%;
+    box-sizing:border-box;
+  }
+
+  header{
+    display:flex; 
+    align-items:center; 
+    gap:12px; 
+    justify-content:space-between;
+    max-width:1200px; 
+    margin:0 auto 28px;
+  }
+  header .brand{ 
+    display:flex; 
+    gap:12px; 
+    align-items:center; 
+    color:wheat; 
+    font-weight:700; 
+    font-size:20px; 
+    text-decoration:none;
+}
+  header .brand img{ 
+    width:44px; 
+    height:44px; 
+    border-radius:10px; 
+    object-fit:cover; 
+}
+
+  .hero{
+    max-width:1200px; 
+    margin:0 auto 22px; 
+    display:flex; 
+    align-items:center; 
+    justify-content:space-between; 
+    gap:12px;
+  }
+  .hero h1{ margin:0; 
+    font-size:28px; 
+    color:wheat; 
+}
+  .hero p{ 
+    margin:0; 
+    color:var(--muted); 
+    font-size:14px; 
+}
+
+  .cards{
+    max-width:1200px; 
+    margin:0 auto 48px;
+    display:grid; 
+    gap:20px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  details.package-card{
+    background: var(--card-bg);
+    border-radius:14px;
+    padding:0;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(8px) saturate(120%);
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  details.package-card:hover{ 
+    transform: translateY(-6px); 
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45); 
+}
+
+  summary.card-summary{
+    list-style:none;
+    cursor:pointer;
+    display:grid;
+    grid-template-columns: 120px 1fr auto;
+    gap:14px;
+    align-items:center;
+    padding:14px;
+  }
+  summary::-webkit-details-marker{ 
+    display:none; 
+} 
+  .thumb{ 
+    width:120px; 
+    height:80px; 
+    border-radius:10px; 
+    overflow:hidden; 
+    background:#0b1220; 
+    display:block; 
+    flex-shrink:0; 
+}
+  .thumb img{ 
+    width:100%; 
+    height:100%; 
+    object-fit:cover; 
+    display:block; 
+}
+  .meta h3{ 
+    margin:0; 
+    font-size:16px; 
+    color:wheat; 
+}
+  .meta p{ 
+    margin:6px 0 0 0; 
+    color:var(--muted); 
+    font-size:13px; 
+}
+  .price{ 
+    text-align:right; 
+    font-weight:800; 
+    color:#081028; 
+    background:linear-gradient(135deg,wheat,#FFB86B); 
+    padding:8px 12px; 
+    border-radius:8px; 
+    font-size:14px; 
+}
+
+  .card-body{
+    padding:18px 16px 20px;
+    border-top:1px solid rgba(255,255,255,0.02);
+    background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  }
+  .card-body .row{ 
+    display:flex; 
+    gap:16px; 
+    align-items:flex-start; 
+    flex-wrap:wrap; 
+}
+  .card-desc{ 
+    flex:2;
+    min-width:180px; 
+    color:var(--muted); 
+    font-size:14px; 
+}
+  .card-info{ 
+    flex:1;
+    min-width:180px; 
+    display:flex; 
+    flex-direction:column; 
+    gap:8px; 
+    }
+
+  .pill{ 
+    display:inline-flex; 
+    gap:8px; 
+    align-items:center; 
+    background:rgba(255,255,255,0.02); 
+    padding:8px 10px; 
+    border-radius:10px; 
+    font-size:13px; 
+    color:var(--muted); 
+}
+  .pill strong{ 
+    color:wheat; 
+    font-weight:700; 
+    margin-left:4px; 
+}
+  .locations{ 
+    margin-top:10px;
+    display:flex; 
+    gap:8px; 
+    flex-wrap:wrap; 
+}
+  .location{ 
+    padding:8px 10px; 
+    border-radius:10px;
+    background:rgba(255,255,255,0.02); 
+    color:var(--muted); 
+    font-size:13px; 
+}
+
+  .features{ 
+    margin-top:12px; 
+    display:flex; 
+    gap:8px; 
+    flex-wrap:wrap; 
+}
+  .feature{ 
+    padding:6px 8px; 
+    border-radius:8px; 
+    background:rgba(255,255,255,0.02); 
+    color:var(--muted); 
+    font-size:13px; 
+}
+
+  .cta-row{ 
+    display:flex; 
+    gap:10px; 
+    margin-top:16px; 
+    align-items:center; 
+    flex-wrap:wrap; 
+  }
+  .btn-primary{
+    padding:10px 14px; 
+    border-radius:10px; 
+    border:0;
+    background:var(--accent1); 
+    color:#081028; 
+    font-weight:800; 
+    cursor:pointer; 
+    text-decoration:none;
+  }
+  .btn-ghost{
+    padding:8px 12px; 
+    border-radius:10px; 
+    border:1px solid rgba(255,255,255,0.06);
+    background:transparent; 
+    color:var(--muted); 
+    text-decoration:none;
+  }
+
+  details[open] summary.card-summary{ 
+    box-shadow: var(--focus, 0 8px 30px rgba(255,123,90,0.06)); 
+    border-bottom-left-radius:0; 
+    border-bottom-right-radius:0; 
+}
+  details[open] .price{ 
+    transform: translateY(-6px); 
+    box-shadow: 0 10px 30px rgba(255,122,89,0.08); 
+  }
+
+</style>
+</head>
+<body>
+  <div class="overlay">
+    <header>
+      <a href="index.html" class="brand"><img src="logo2.png" alt="VoyageVista logo"> VoyageVista</a>
+      <nav aria-label="Top navigation">
+        <a href="index.html" style="color:var(--muted); text-decoration:none; margin-right:12px">Home</a>
+        <a href="package.html" style="color:wheat; text-decoration:none; font-weight:700; margin-right:12px">Packages</a>
+        <a href="contact.html" style="color:var(--muted); text-decoration:none">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Popular packages</h1>
+        <p style="margin-top:6px; color:var(--muted)">Tap any card to see full itinerary, prices, transport & locations.</p>
+      </div>
+      <div style="color:var(--muted); font-size:13px">Showing curated picks • Images are placeholders</div>
+    </section>
+
+    <main class="cards" aria-live="polite">
+      <!--Package card-1 -->
+      <details class="package-card">
+        <summary class="card-summary">
+          <span class="thumb"><img src="paris.jpg" alt="Paris thumbnail"></span>
+          <span class="meta">
+            <h3>Romantic Paris Escape</h3>
+            <p>5 nights · Paris city tour · Seine dinner cruise</p>
+          </span>
+          <span class="price">₹ 42,999</span>
+        </summary>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="card-desc">
+              <p>An intimate 6-day package exploring Paris’ lights, art, and cuisine. Ideal for couples — includes guided city walk, museum skip-the-line, and an evening Seine cruise with dinner.</p>
+
+              <div class="locations" aria-label="Stops">
+                <div class="location">Eiffel Tower</div>
+                <div class="location">Louvre</div>
+                <div class="location">Montmartre</div>
+              </div>
+
+              <div class="features">
+                <div class="feature">Breakfast included</div>
+                <div class="feature">2x guided tours</div>
+                <div class="feature">Visa assistance</div>
+              </div>
+            </div>
+
+            <aside class="card-info">
+              <div class="pill">🚗 <strong>Transport</strong> Flights + local transfers</div>
+              <div class="pill">🏨 <strong>Stay</strong> 4★ centrally located</div>
+              <div class="pill">👥 <strong>Group size</strong> Up to 20</div>
+
+              <div style="margin-top:8px; color:var(--muted); font-size:13px">
+                Price per person. Custom dates available.
+              </div>
+
+              <div class="cta-row">
+                <a class="btn-primary" href="booking.html?pkg=paris">Book now</a>
+                <a class="btn-ghost" href="viewdetails1.html">View details</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </details>
+
+      <!--Package card 2-->
+      <details class="package-card">
+        <summary class="card-summary">
+          <span class="thumb"><img src="goa.jpeg" alt="Goa thumbnail"></span>
+          <span class="meta">
+            <h3>Sun & Sand — Goa</h3>
+            <p>4 nights · Beachside resort · Water sports</p>
+          </span>
+          <span class="price">₹ 18,499</span>
+        </summary>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="card-desc">
+              <p>Relax at a beach resort with sunrise yoga, optional water sports, and evening beach dinners. Great for families and friends looking for a short getaway.</p>
+
+              <div class="locations">
+                <div class="location">Calangute</div>
+                <div class="location">Palolem</div>
+                <div class="location">Arpora Night Market</div>
+              </div>
+
+              <div class="features">
+                <div class="feature">Airport transfer</div>
+                <div class="feature">Daily breakfast</div>
+                <div class="feature">Optional excursions</div>
+              </div>
+            </div>
+
+            <aside class="card-info">
+              <div class="pill">🚗 <strong>Transport</strong> Flights / Train + transfer</div>
+              <div class="pill">🏨 <strong>Stay</strong> Beach resort</div>
+              <div class="pill">👥 <strong>Group size</strong> Private / Group</div>
+
+              <div style="margin-top:8px; color:var(--muted); font-size:13px">Flexible packages for families.</div>
+
+              <div class="cta-row">
+                <a class="btn-primary" href="booking.html?pkg=goa">Book now</a>
+                <a class="btn-ghost" href="#more">View details</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </details>
+
+      <!--Package card 3-->
+      <details class="package-card">
+        <summary class="card-summary">
+          <span class="thumb"><img src="Kyoto, japan.jpeg" alt="Kyoto thumbnail"></span>
+          <span class="meta">
+            <h3>Culture Trail — Kyoto</h3>
+            <p>6 nights · Temples & tea ceremonies · Day trip to Nara</p>
+          </span>
+          <span class="price">₹ 58,500</span>
+        </summary>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="card-desc">
+              <p>Immerse in traditional Japan: historic shrines, local cuisine tasting, and a guided tea ceremony. Includes a day trip to Nara to meet the friendly deer.</p>
+
+              <div class="locations">
+                <div class="location">Fushimi Inari</div>
+                <div class="location">Gion District</div>
+                <div class="location">Nara Park</div>
+              </div>
+
+              <div class="features">
+                <div class="feature">Local guide</div>
+                <div class="feature">Train passes</div>
+                <div class="feature">Meals as listed</div>
+              </div>
+            </div>
+
+            <aside class="card-info">
+              <div class="pill">🚆 <strong>Transport</strong> Flights + Japan Rail</div>
+              <div class="pill">🏨 <strong>Stay</strong> Ryokan / Hotel</div>
+              <div class="pill">👥 <strong>Group size</strong> Up to 16</div>
+
+              <div style="margin-top:8px; color:var(--muted); font-size:13px">Seasonal departures — sakura & autumn options.</div>
+
+              <div class="cta-row">
+                <a class="btn-primary" href="booking.html?pkg=kyoto">Book now</a>
+                <a class="btn-ghost" href="#more">View details</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </details>
+
+      <!--Package card 4: Bali-->
+      <details class="package-card">
+        <summary class="card-summary">
+          <span class="thumb"><img src="Asia - BALI.jpeg" alt="Bali thumbnail"></span>
+          <span class="meta">
+            <h3>Bali Bliss</h3>
+            <p>5 nights · Ubud culture · Beach clubs & temples</p>
+          </span>
+          <span class="price">₹ 29,999</span>
+        </summary>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="card-desc">
+              <p>Discover Bali’s rice terraces, vibrant art scene in Ubud, sunset at Tanah Lot and relax at beach clubs. Perfect blend of culture and chill time.</p>
+
+              <div class="locations">
+                <div class="location">Ubud</div>
+                <div class="location">Tanah Lot</div>
+                <div class="location">Seminyak</div>
+              </div>
+
+              <div class="features">
+                <div class="feature">Daily breakfast</div>
+                <div class="feature">Local guides</div>
+                <div class="feature">Optional surf lessons</div>
+              </div>
+            </div>
+
+            <aside class="card-info">
+              <div class="pill">✈️ <strong>Transport</strong> Flights + transfers</div>
+              <div class="pill">🏨 <strong>Stay</strong> Boutique villas / resorts</div>
+              <div class="pill">👥 <strong>Group size</strong> Up to 18</div>
+
+              <div style="margin-top:8px; color:var(--muted); font-size:13px">Ideal for honeymooners & solo travellers.</div>
+
+              <div class="cta-row">
+                <a class="btn-primary" href="booking.html?pkg=bali">Book now</a>
+                <a class="btn-ghost" href="#more">View details</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </details>
+
+      <!--Package card 5: Santorini-->
+      <details class="package-card">
+        <summary class="card-summary">
+          <span class="thumb"><img src="Top 15 Things to Do in Santorini for First-Time Visitors - Wandressa Lifestyle Blog.jpeg" alt="Santorini thumbnail"></span>
+          <span class="meta">
+            <h3>Sunset Santorini</h3>
+            <p>4 nights · Cliffside views · Wine tasting</p>
+          </span>
+          <span class="price">₹ 46,750</span>
+        </summary>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="card-desc">
+              <p>Experience iconic white-washed villages, world-class sunsets in Oia, and local Santorini wine tours. A short, scenic escape with premium views.</p>
+
+              <div class="locations">
+                <div class="location">Oia</div>
+                <div class="location">Fira</div>
+                <div class="location">Akrotiri</div>
+              </div>
+
+              <div class="features">
+                <div class="feature">Sunset cruise</div>
+                <div class="feature">Wine tasting</div>
+                <div class="feature">Transfers included</div>
+              </div>
+            </div>
+
+            <aside class="card-info">
+              <div class="pill">⛴️ <strong>Transport</strong> Flights + ferry / transfers</div>
+              <div class="pill">🏨 <strong>Stay</strong> Cave hotels / boutique inns</div>
+              <div class="pill">👥 <strong>Group size</strong> Small groups</div>
+
+              <div style="margin-top:8px; color:var(--muted); font-size:13px">Romantic sunsets and photo-ready views.</div>
+
+              <div class="cta-row">
+                <a class="btn-primary" href="booking.html?pkg=santorini">Book now</a>
+                <a class="btn-ghost" href="#more">View details</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </details>
+
+      <!--Package card 6: Maldives-->
+      <details class="package-card">
+        <summary class="card-summary">
+          <span class="thumb"><img src="Maldives.jpeg" alt="Maldives thumbnail"></span>
+          <span class="meta">
+            <h3>Maldives Overwater Retreat</h3>
+            <p>5 nights · Overwater villa · Snorkel & relax</p>
+          </span>
+          <span class="price">₹ 72,000</span>
+        </summary>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="card-desc">
+              <p>Stay in an overwater villa with crystal clear lagoons. Snorkelling, sunset cruises, and full-service relaxation. Luxury beach time at its best.</p>
+
+              <div class="locations">
+                <div class="location">Male Atoll</div>
+                <div class="location">Private sandbank</div>
+                <div class="location">Coral reefs</div>
+              </div>
+
+              <div class="features">
+                <div class="feature">All transfers</div>
+                <div class="feature">Snorkel gear</div>
+                <div class="feature">Spa add-ons</div>
+              </div>
+            </div>
+
+            <aside class="card-info">
+              <div class="pill">🚁 <strong>Transport</strong> Flights + seaplane</div>
+              <div class="pill">🏨 <strong>Stay</strong> Overwater villa</div>
+              <div class="pill">👥 <strong>Group size</strong> Couples / Private</div>
+
+              <div style="margin-top:8px; color:var(--muted); font-size:13px">Premium package — seasonal offers available.</div>
+
+              <div class="cta-row">
+                <a class="btn-primary" href="booking.html?pkg=maldives">Book now</a>
+                <a class="btn-ghost" href="#more">View details</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </details>
+
+      <!--Package card 7: Iceland-->
+      <details class="package-card">
+        <summary class="card-summary">
+          <span class="thumb"><img src="iceland.jpeg" alt="Iceland thumbnail"></span>
+          <span class="meta">
+            <h3>Iceland Adventure</h3>
+            <p>7 nights · Glaciers · Northern lights</p>
+          </span>
+          <span class="price">₹ 95,500</span>
+        </summary>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="card-desc">
+              <p>Chase waterfalls, drive the Golden Circle, explore ice caves and, in season, hunt for the northern lights. Rugged landscapes and unforgettable views.</p>
+
+              <div class="locations">
+                <div class="location">Reykjavík</div>
+                <div class="location">Golden Circle</div>
+                <div class="location">Vatnajökull</div>
+              </div>
+
+              <div class="features">
+                <div class="feature">Guided hikes</div>
+                <div class="feature">Small groups</div>
+                <div class="feature">Local transport</div>
+              </div>
+            </div>
+
+            <aside class="card-info">
+              <div class="pill">🚐 <strong>Transport</strong> Flights + coach</div>
+              <div class="pill">🏨 <strong>Stay</strong> Hotels & guesthouses</div>
+              <div class="pill">👥 <strong>Group size</strong> 8–14</div>
+
+              <div style="margin-top:8px; color:var(--muted); font-size:13px">Bring warm layers; seasonal departures vary.</div>
+
+              <div class="cta-row">
+                <a class="btn-primary" href="booking.html?pkg=iceland">Book now</a>
+                <a class="btn-ghost" href="#more">View details</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </details>
+
+    </main>
+
+    <footer style="max-width:1200px;margin:0 auto 40px;color:var(--muted); font-size:13px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>© 2025 VoyageVista</div>
+        <div><a href="contact.html" style="color:var(--muted); text-decoration:none">Need help?</a></div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
